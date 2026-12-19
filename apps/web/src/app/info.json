@@ -1,0 +1,27 @@
+{
+  "brand": "Auto Service Taubaté",
+  "subtitle": "Oficina mecânica",
+  "headline": "O que mudou no seu carro?",
+  "lead": "Conte o que percebeu ao dirigir e consulte um horário na oficina, no Centro de Taubaté.",
+  "topics": [
+    "Ruído diferente",
+    "Luz no painel",
+    "Revisão",
+    "Outro assunto"
+  ],
+  "tip": [
+    "Em que momento você ouve o ruído?",
+    "Qual luz apareceu?",
+    "Qual é a quilometragem atual?",
+    "O que gostaria de consultar?"
+  ],
+  "detail": "O que você percebeu?",
+  "story": "Quando começou?",
+  "paragraph": "Se o barulho surge ao virar ou se a luz acende logo na partida, conte isso à oficina. Inclua o ano e o modelo do carro para a equipe entender o contexto.",
+  "slug": "auto-service-taubate",
+  "number": "5512991684326",
+  "phone": "(12) 99168-4326",
+  "maps": "https://www.google.com/maps/place/Auto+Service+Taubat%C3%A9/data=!4m7!3m6!1s0x94ccf95337509255:0xdd880a753ec27e18!8m2!3d-23.0313727!4d-45.5579204!16s%2Fg%2F11gjtjsmb0!19sChIJVZJQN1P5zJQRGH7CPnUKiN0?authuser=0&hl=pt-BR&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "address": "R. Humaitá, 37 - Centro",
+  "url": "https://freela-mgmt.github.io/auto-service-taubate/"
+}
