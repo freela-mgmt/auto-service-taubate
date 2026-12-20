@@ -1,28 +1,19 @@
 'use client'
-import {useEffect,useState} from 'react'
+import {useState,useEffect} from 'react'
+import {Request,useMotion,path,tel} from './contact'
 import i from './info.json'
-const path='/'+i.slug+'/',phone='tel:+'+i.number,wa='https://wa.me/'+i.number+'?text='
-function Logo(){return <a className="logo" href="#inicio"><svg width="37" height="42" aria-hidden viewBox="0 0 40 44"><path d="M4 12h30m-32 9h28M0 30h26" stroke="currentColor" strokeWidth="6"/></svg><span>{i.brand}<small>{i.subtitle}</small></span></a>}
+const photos=['8985456','shot7','8986040','shot4']
 export default function Home(){
- const [play,set]=useState(false),[topic,choose]=useState(0),[district,locate]=useState(''),[note,write]=useState('')
- useEffect(()=>{const m=matchMedia('(prefers-reduced-motion: reduce)'),sync=()=>set(!m.matches);sync();m.addEventListener('change',sync);return()=>m.removeEventListener('change',sync)},[])
- useEffect(()=>{const vs=document.querySelectorAll('video');vs.forEach(v=>play?v.play().catch(()=>set(false)):v.pause())
- const item=document.querySelector('.portrait'),move=()=>{item.style.transform=play?'translateY('+Math.max(-30,Math.min(30,(innerHeight/2-item.parentNode.getBoundingClientRect().top)*.065))+'px)':'none'}
- move();if(play)addEventListener('scroll',move,{passive:true});return()=>removeEventListener('scroll',move)},[play])
- const message='Olá, '+i.brand+'! Gostaria de consultar atendimento. Assunto: '+i.topics[topic]+'.'+(district.trim()?' Modelo e ano: '+district.trim()+'.':'')+(note.trim()?' '+note.trim():'')
- return <main className={play?'on':'off'}>
- <header><Logo/><nav><a href="#assuntos">Serviços</a><a href="#regiao">Localização</a><a href="#duvidas">Dúvidas</a></nav><a className="phone" href={phone}>Ligar agora ↗</a></header>
- <button className="pause" onClick={()=>set(!play)}><span aria-hidden>{play?'Ⅱ':'▶'}</span> {play?'Pausar':'Retomar'} movimento</button>
- <section id="inicio"><div className="scene"><video muted loop playsInline preload="metadata" poster={path+'cover.webp'} src={path+'scene.mp4'} aria-hidden/></div>
- <h1>{i.headline}</h1><div className="pitch"><p>{i.lead}</p><a href="#pedido" className="cta">Consultar horário <span>↗</span></a></div>
- <div className="place"></div></section>
- <section id="assuntos"><h2>Motivo do contato</h2><div className="requests">{i.topics.map((t,k)=><a key={t} className="row" href="#pedido" onClick={()=>choose(k)}><b>0{k+1} ↗</b><strong>{t}</strong><em>{i.tip[k]}</em></a>)}</div></section>
- <section id="atendimento"><video src={path+'story.mp4'} muted loop playsInline poster={path+'cover.webp'} aria-hidden/><article><small>Conte o que mudou</small><h2>{i.story}</h2><p>{i.paragraph}</p><a className="cta" href="#pedido">Descrever o problema ↘</a></article></section>
- <section id="regiao"><div className="still"><img className="portrait" alt="" src={path+'detail.webp'}/></div><article><h2>Oficina no Centro</h2><p>{i.address} · Taubaté</p><a className="cta" href={i.maps} target="_blank" rel="noreferrer">Traçar rota ↗</a></article></section>
- <section id="pedido" className="split"><div><small>Consulta pelo WhatsApp</small><h2>Fale com a oficina</h2><p>Prepare o pedido aqui e revise a mensagem no WhatsApp antes de enviar.</p></div>
- <div><label>Assunto<select value={topic} onChange={e=>choose(Number(e.target.value))}>{i.topics.map((t,k)=><option key={t} value={k}>{t}</option>)}</select></label>
- <label>Modelo e ano<input value={district} onChange={e=>locate(e.target.value)} maxLength="70" placeholder="Ex. Onix 2018"/></label>
- <label>{i.detail}<textarea value={note} onChange={e=>write(e.target.value)} maxLength="480" placeholder={i.tip[topic]} /></label>
- <a className="cta" target="_blank" rel="noreferrer" href={wa+encodeURIComponent(message)}>Abrir WhatsApp <span>↗</span></a></div></section>
- <section id="duvidas"><h2>Antes da visita</h2><div><article><h3>Preciso marcar?</h3><p>Ligue antes de ir à oficina para consultar horários e disponibilidade para o seu veículo.</p></article><article><h3>Como pedir um orçamento?</h3><p>Envie o modelo e o ano do carro. Confirme com a equipe se o orçamento depende de uma avaliação presencial.</p></article><article><h3>O que levar?</h3><p>Se tiver o histórico de manutenção, pergunte se vale a pena levar os registros à oficina.</p></article></div></section>
- <section id="contato"><small>Contato direto</small><div><a href={phone}>{i.phone} ↗</a><a href={wa+encodeURIComponent('Olá, gostaria de consultar os horários da oficina.')}>WhatsApp ↗</a></div><h2>Auto Service</h2><p>Taubaté, SP · Prévia independente · Imagens ilustrativas</p></section></main>}
+ const [topic,pick]=useState(0),[motion,control]=useMotion()
+ useEffect(()=>{let obs=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('entered',e.isIntersecting)),{threshold:.09})
+ document.querySelectorAll('.shelf,.panel').forEach(e=>obs.observe(e));return()=>obs.disconnect()},[])
+ return <main className={motion}>{control}
+ <header><a className="logo" href="#inicio">Auto Service<small>Taubaté</small></a><nav><a href="#assuntos">Oficina</a><a href="#regiao">Como chegar</a><a href="#pedido">Agendamento</a></nav><a className="phone" href={tel}>Ligar ↗</a></header>
+ <section id="inicio"><video muted loop playsInline src={path+'garage.mp4'} poster={path+'shot1.webp'}/><div><h1>O que mudou<br/> no seu carro?</h1><a className="action" href="#assuntos">Escolha o assunto ↓</a></div></section>
+ <section id="assuntos"><div className="label"><h2>Motivo do contato</h2><a href="#pedido">Falar com a oficina ↗</a></div>
+ <div className="shelf">{i.topics.map((t,j)=><a className="row" href="#pedido" key={j} onClick={()=>pick(j)} style={{'--i':j}}><figure><img src={path+photos[j]+'.webp'} alt=""/><b>0{j+1}</b></figure><h3>{t} ↗</h3><p>{i.tip[j]}</p></a>)}</div></section>
+ <section id="atendimento" className="panel"><video src={path+'story.mp4'} muted loop playsInline poster={path+'shot4.webp'}/><article><h2>Quando começou?</h2><p>O barulho aparece nas curvas ou na partida? Conte em que momento você percebeu a mudança.</p><a className="action" href="#pedido">Descrever o problema ↗</a></article></section>
+ <section id="regiao" className="panel"><img src={path+'detail.webp'} alt=""/><article><h2>Centro de Taubaté</h2><p>{i.address}</p><div><a className="action" href={i.maps}>Traçar rota ↗</a><a className="action" href={tel}>Ligar para a oficina ↗</a></div></article></section>
+ <section id="pedido"><div><small>Auto Service / Taubaté</small><h2>Consulte um horário.</h2><p>Informe o modelo e o ano do carro. A oficina confirma a disponibilidade pelo WhatsApp.</p></div><Request choice={topic} select={pick} field="Modelo e ano" example="Ex. Onix 2018"/></section>
+ <section id="duvidas"><h2>Antes da visita</h2><div><article><small>01 / Horário</small><h3>Preciso agendar?</h3><p>Consulte a oficina antes de sair de casa para saber quando pode levar o carro.</p></article><article><small>02 / Orçamento</small><h3>Como consultar o custo?</h3><p>Descreva o sintoma e pergunte se o orçamento exige avaliação presencial.</p></article><article><small>03 / Histórico</small><h3>O que levar?</h3><p>Se tiver registros de manutenção, pergunte se vale a pena levar os documentos na visita.</p></article></div></section>
+ <section id="contato"><div><a href={tel}>{i.phone} ↗</a><a href="#pedido">WhatsApp ↑</a><a href={i.maps}>Google Maps ↗</a></div><strong>Auto Service</strong><small>Taubaté • SP · Prévia independente com imagens ilustrativas</small></section></main>}
